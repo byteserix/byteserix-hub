@@ -5,13 +5,24 @@ import {
   Code2,
   GitBranch,
   Keyboard,
-  Lock,
   ShieldCheck,
 } from "lucide-react";
 import { MonoBadge } from "@/components/ui/Primitives";
 import { TOOL_COUNT_LABEL, TOOLS } from "@/lib/tools/registry";
 
-const STUDIO_CATALOG = [
+const PROJECTS_CATALOG = [
+  {
+    id: "schemata",
+    name: "Schemata",
+    code: "SCH",
+    status: "Live" as const,
+    tone: "ok" as const,
+    description:
+      "Interactive CAD-style ER canvas, SQL DDL importer, 5-target code generator (PostgreSQL, SQLite, Drizzle, Prisma, Mermaid), linter with 1-click auto-fix, and migration diff studio.",
+    meta: "v1.0 · Visual DB Studio & CLI · by ByteSerix",
+    href: "https://schemata-olive.vercel.app",
+    cta: "Open Live",
+  },
   {
     id: "devtoolbox",
     name: "DevToolbox v1",
@@ -23,18 +34,6 @@ const STUDIO_CATALOG = [
     meta: "v1.0 · Web / Client-side",
     href: "/tools",
     cta: "Launch",
-  },
-  {
-    id: "byteserix-dev",
-    name: "byteserix-dev",
-    code: "DOT",
-    status: "Private" as const,
-    tone: "neutral" as const,
-    description:
-      "Reproducible shell, prompt, editor, and toolchain provisioning scripts tailored for local Fedora development on WSL2.",
-    meta: "Internal Fedora WSL Dotfiles · Private",
-    href: null,
-    cta: null,
   },
   {
     id: "obsidian-roadmap",
@@ -138,13 +137,13 @@ export default function HubPage() {
 
             <div className="max-w-3xl space-y-5">
               <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[58px]">
-                Precision local-first tools for daily engineering.
+                Every app &amp; tool I build, shipped under ByteSerix.
               </h1>
               <p className="max-w-2xl text-base leading-7 text-ink-secondary sm:text-[17px]">
-                ByteSerix is an independent open-source software workshop
-                building crisp, distraction-free utilities. Start immediately in
-                DevToolbox—every parser, inspector, and generator executes
-                inside your browser with zero network egress.
+                ByteSerix is my solo-developer home for open-source, local-first
+                software—from visual database studios and CLI tools to everyday
+                utilities. No corporate fluff, no telemetry, just focused apps
+                built and maintained by one developer.
               </p>
             </div>
 
@@ -169,10 +168,10 @@ export default function HubPage() {
             <dl className="grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
               <div className="bg-surface px-4 py-3">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.07em] text-ink-muted">
-                  Modules
+                  Projects
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-ink tabular-nums">
-                  {TOOL_COUNT_LABEL} Tools
+                  06 Live
                 </dd>
               </div>
               <div className="bg-surface px-4 py-3">
@@ -275,16 +274,16 @@ export default function HubPage() {
           </div>
         </section>
 
-        {/* Studio Catalog */}
+        {/* Projects Catalog */}
         <section className="border-b border-border">
           <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
             <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div className="space-y-1">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
-                  ByteSerix Studio Catalog
+                  Projects by ByteSerix
                 </p>
                 <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[26px]">
-                  Active &amp; Planned Projects
+                  All Shipped Apps &amp; Tools
                 </h2>
               </div>
               <Link
@@ -298,7 +297,7 @@ export default function HubPage() {
 
             <div className="overflow-hidden rounded-lg border border-border bg-surface">
               <div className="divide-y divide-border">
-                {STUDIO_CATALOG.map((project) => (
+                {PROJECTS_CATALOG.map((project) => (
                   <div
                     key={project.id}
                     className="grid grid-cols-1 items-start gap-4 px-5 py-4 transition-colors hover:bg-surface-subtle/40 md:grid-cols-12 md:items-center"
@@ -312,12 +311,6 @@ export default function HubPage() {
                           <span className="truncate font-display text-[15px] font-semibold text-ink">
                             {project.name}
                           </span>
-                          {project.status === "Private" ? (
-                            <Lock
-                              className="h-3.5 w-3.5 shrink-0 text-ink-muted"
-                              strokeWidth={1.75}
-                            />
-                          ) : null}
                         </div>
                         <p className="font-mono text-[11px] text-ink-muted">
                           {project.meta}
@@ -331,30 +324,24 @@ export default function HubPage() {
 
                     <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
                       <MonoBadge tone={project.tone}>{project.status}</MonoBadge>
-                      {project.href ? (
-                        project.href.startsWith("http") ? (
-                          <a
-                            href={project.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
-                          >
-                            <span>{project.cta}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                          </a>
-                        ) : (
-                          <Link
-                            href={project.href}
-                            className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
-                          >
-                            <span>{project.cta}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                          </Link>
-                        )
+                      {project.href.startsWith("http") ? (
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
+                        >
+                          <span>{project.cta}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </a>
                       ) : (
-                        <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-ink-muted">
-                          {project.status === "Private" ? "Internal" : "Queued"}
-                        </span>
+                        <Link
+                          href={project.href}
+                          className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
+                        >
+                          <span>{project.cta}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </Link>
                       )}
                     </div>
                   </div>

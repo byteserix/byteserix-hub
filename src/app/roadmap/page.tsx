@@ -102,12 +102,19 @@ const PHASES: RoadmapPhase[] = [
   {
     id: "phase-3",
     label: "Phase 03",
-    title: "ByteSerix Studio Ecosystem",
-    badge: "Horizon",
-    tone: "info",
+    title: "ByteSerix Project Ecosystem",
+    badge: "Live",
+    tone: "ok",
     summary:
-      "Independent companion projects following the same local-first, open-source, plain-text-first engineering standard.",
+      "Independent apps, CLIs, and local-first tools built by a solo developer and published under the ByteSerix name.",
     items: [
+      {
+        title: "Schemata v1.0",
+        code: "SCH",
+        detail:
+          "Shipped live at schemata-olive.vercel.app (github.com/byteserix/schemata) — visual ER canvas, SQL DDL importer, 5-target codegen, lint auto-fix, and migration diff studio.",
+        status: "done",
+      },
       {
         title: "ByteSerix Roadmap (roadpress) v1.0",
         code: "ORP",
@@ -141,6 +148,18 @@ const PHASES: RoadmapPhase[] = [
 ];
 
 const CHANGELOG_ENTRIES = [
+  {
+    date: "2026-12-21",
+    version: "v1.1.0",
+    tag: "Release" as const,
+    tone: "accent" as const,
+    title: "Solo-Developer Project Home & Schemata Added (6 Live Projects)",
+    notes: [
+      "Reframed ByteSerix Hub as a solo developer's umbrella home covering every app, CLI, and tool shipped under the ByteSerix name.",
+      "Added Schemata v1.0 (visual database & migration studio) to the main catalog, roadmap, and shared suite footer.",
+      "Removed the private internal dotfiles entry from the public homepage catalog.",
+    ],
+  },
   {
     date: "2026-12-21",
     version: "v0.1.0",

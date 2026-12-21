@@ -1,9 +1,10 @@
 import { ByteSerixMark } from "@/components/brand/ByteSerixMark";
 
-export type SuiteAppId = "hub" | "roadmap" | "env" | "api" | "focus";
+export type SuiteAppId = "hub" | "schemata" | "roadmap" | "env" | "api" | "focus";
 
 const SUITE_LINKS: { id: SuiteAppId; label: string; href: string }[] = [
   { id: "hub", label: "Hub", href: "https://byteserix-hub.vercel.app" },
+  { id: "schemata", label: "Schemata", href: "https://schemata-olive.vercel.app" },
   { id: "roadmap", label: "Roadmap", href: "https://byteserix-roadmap.vercel.app" },
   { id: "env", label: "Env", href: "https://byteserix-env.vercel.app" },
   { id: "api", label: "API", href: "https://byteserix-api.vercel.app" },
@@ -34,7 +35,7 @@ export function SuiteFooter({ appId, moduleLabel, repoUrl }: SuiteFooterProps) {
         </div>
 
         <nav
-          aria-label="ByteSerix Studio Suite"
+          aria-label="ByteSerix Projects"
           className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-ink-secondary"
         >
           {SUITE_LINKS.map((item) =>
