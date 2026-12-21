@@ -1,5 +1,7 @@
 # ByteSerix Hub & DevToolbox
 
+[![CI](https://github.com/byteserix/byteserix-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/byteserix/byteserix-hub/actions/workflows/ci.yml)
+
 Local-first developer studio hub and utility workbench built under **ByteSerix**. Every tool runs entirely in the browser — inputs never leave your machine, no backend endpoints, no tracking.
 
 **Live:** [https://byteserix-hub.vercel.app](https://byteserix-hub.vercel.app)
