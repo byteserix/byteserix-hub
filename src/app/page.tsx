@@ -39,15 +39,15 @@ const STUDIO_CATALOG = [
   },
   {
     id: "obsidian-roadmap",
-    name: "Obsidian Roadmap Publisher",
+    name: "ByteSerix Roadmap (roadpress)",
     code: "ORP",
-    status: "Planned" as const,
-    tone: "warn" as const,
+    status: "Live" as const,
+    tone: "ok" as const,
     description:
-      "Convert structured Markdown notes and JSON Canvas roadmaps directly into static, version-controlled public changelog sites.",
-    meta: "Phase 3 · CLI / Static Generator",
-    href: null,
-    cta: null,
+      "Compile Obsidian Markdown roadmaps and changelogs into standalone HTML, roadpress/v1 JSON, RSS 2.0 XML, and Release Markdown via CLI or local studio.",
+    meta: "v1.0 · CLI + Browser Studio",
+    href: "https://byteserix-roadmap.vercel.app",
+    cta: "Open Live",
   },
   {
     id: "wsl-env-manager",
@@ -321,13 +321,25 @@ export default function HubPage() {
                     <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
                       <MonoBadge tone={project.tone}>{project.status}</MonoBadge>
                       {project.href ? (
-                        <Link
-                          href={project.href}
-                          className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
-                        >
-                          <span>{project.cta}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        </Link>
+                        project.href.startsWith("http") ? (
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
+                          >
+                            <span>{project.cta}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          </a>
+                        ) : (
+                          <Link
+                            href={project.href}
+                            className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
+                          >
+                            <span>{project.cta}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          </Link>
+                        )
                       ) : (
                         <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-ink-muted">
                           {project.status === "Private" ? "Internal" : "Queued"}

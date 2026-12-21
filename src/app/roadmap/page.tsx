@@ -109,11 +109,11 @@ const PHASES: RoadmapPhase[] = [
       "Independent companion projects following the same local-first, open-source, plain-text-first engineering standard.",
     items: [
       {
-        title: "Obsidian Roadmap Publisher",
+        title: "ByteSerix Roadmap (roadpress) v1.0",
         code: "ORP",
         detail:
-          "Publish structured Obsidian Markdown notes and JSON Canvas roadmaps as crisp static web pages.",
-        status: "horizon",
+          "Shipped live at byteserix-roadmap.vercel.app (github.com/byteserix/byteserix-roadmap) — Obsidian Markdown to HTML, roadpress/v1 JSON, RSS 2.0 XML, and Release MD via CLI & local studio.",
+        status: "done",
       },
       {
         title: "WSL Env Manager",
