@@ -6,7 +6,7 @@ import { getToolBySlug } from "@/lib/tools/registry";
 const tool = getToolBySlug("generators");
 
 export const metadata: Metadata = {
-  title: tool ? `${tool.name} | ByteSerix` : "Generators | ByteSerix",
+  title: tool?.name ?? "ID, Hash & Password Generator",
   description:
     tool?.summary ??
     "Generate UUID v4, UUID v7, and ULID batches, compute SHA/HMAC digests, and build CSPRNG passwords with entropy bits.",

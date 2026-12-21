@@ -6,7 +6,7 @@ import { getToolBySlug } from "@/lib/tools/registry";
 const tool = getToolBySlug("timestamp");
 
 export const metadata: Metadata = {
-  title: tool ? `${tool.name} | ByteSerix` : "Timestamp Matrix | ByteSerix",
+  title: tool?.name ?? "Unix Timestamp & Timezone Matrix",
   description:
     tool?.summary ??
     "Auto-detect seconds, milliseconds, microseconds, or ISO strings and inspect synced world timezone outputs.",

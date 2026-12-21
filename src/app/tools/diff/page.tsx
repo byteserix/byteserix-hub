@@ -6,7 +6,7 @@ import { getToolBySlug } from "@/lib/tools/registry";
 const tool = getToolBySlug("diff");
 
 export const metadata: Metadata = {
-  title: tool ? `${tool.name} | ByteSerix` : "Diff Comparator | ByteSerix",
+  title: tool?.name ?? "Text & JSON Diff Comparator",
   description:
     tool?.summary ??
     "Compare raw text by line or word, or run canonical key-sorted semantic JSON diffs with change counts.",

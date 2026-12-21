@@ -103,14 +103,14 @@ export function TimestampTool() {
 
   const formatCards = outputs
     ? [
-        { label: "Unix s", value: String(outputs.unixSeconds) },
-        { label: "Unix ms", value: String(outputs.unixMilliseconds) },
-        { label: "Unix µs", value: String(outputs.unixMicroseconds) },
+        { label: "UNIX (s)", value: String(outputs.unixSeconds) },
+        { label: "UNIX (ms)", value: String(outputs.unixMilliseconds) },
+        { label: "UNIX (µs)", value: String(outputs.unixMicroseconds) },
         { label: "ISO 8601", value: outputs.iso8601 },
         { label: "UTC", value: outputs.utc },
         { label: "RFC 2822", value: outputs.rfc2822 },
-        { label: "Local", value: outputs.local },
-        { label: "Relative", value: outputs.relative },
+        { label: "LOCAL", value: outputs.local },
+        { label: "RELATIVE", value: outputs.relative },
       ]
     : [];
 
@@ -168,7 +168,9 @@ export function TimestampTool() {
               Detected
             </span>
             {unitMeta ? (
-              <MonoBadge tone={unitMeta.tone}>{unitMeta.label}</MonoBadge>
+              <MonoBadge tone={unitMeta.tone} className="normal-case">
+                {unitMeta.label}
+              </MonoBadge>
             ) : parsed && !parsed.ok ? (
               <MonoBadge tone="err">Invalid</MonoBadge>
             ) : (
@@ -223,7 +225,7 @@ export function TimestampTool() {
                 className="flex flex-col justify-between gap-2 rounded-lg border border-border bg-surface p-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                  <span className="font-mono text-[10px] font-semibold tracking-[0.06em] text-ink-muted">
                     {item.label}
                   </span>
                   <CopyButton text={item.value} label="Copy" variant="ghost" />

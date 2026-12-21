@@ -6,7 +6,7 @@ import { getToolBySlug } from "@/lib/tools/registry";
 const tool = getToolBySlug("encode");
 
 export const metadata: Metadata = {
-  title: tool ? `${tool.name} | ByteSerix` : "Encoder | ByteSerix",
+  title: tool?.name ?? "Base64 / URL / HTML Encoder",
   description:
     tool?.summary ??
     "Encode and decode UTF-8 Base64, Base64URL, URL components, query parameter tables, and HTML entities.",

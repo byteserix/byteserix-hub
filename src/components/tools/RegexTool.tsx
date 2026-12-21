@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ChevronUp, Trash2 } from "lucide-react";
 import type { ToolDefinition } from "@/lib/tools/registry";
 import {
@@ -105,7 +105,12 @@ export function RegexTool({ tool }: { tool: ToolDefinition }) {
   );
   const [activeSampleId, setActiveSampleId] = useState<string>(INITIAL_SAMPLE.id);
   const [showCheatsheet, setShowCheatsheet] = useState<boolean>(true);
+  const [mounted, setMounted] = useState<boolean>(false);
   const patternInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const flagsString = useMemo(() => flagsToString(flags), [flags]);
 
@@ -217,8 +222,8 @@ export function RegexTool({ tool }: { tool: ToolDefinition }) {
         />
         <StatPill
           label="Time"
-          value={`${result.elapsedMs.toFixed(2)} ms`}
-          tone={result.elapsedMs > 50 ? "warn" : "neutral"}
+          value={mounted ? `${result.elapsedMs.toFixed(2)} ms` : "—"}
+          tone={mounted && result.elapsedMs > 50 ? "warn" : "neutral"}
         />
         <StatPill
           label="Flags"
@@ -314,10 +319,16 @@ export function RegexTool({ tool }: { tool: ToolDefinition }) {
             <span className="font-mono font-semibold text-ink">
               {result.count.toLocaleString()}
             </span>{" "}
-            {result.count === 1 ? "match" : "matches"} in{" "}
-            <span className="font-mono font-medium text-ink">
-              {result.elapsedMs.toFixed(2)} ms
-            </span>
+            {result.count === 1 ? "match" : "matches"}
+            {mounted ? (
+              <>
+                {" "}
+                in{" "}
+                <span className="font-mono font-medium text-ink">
+                  {result.elapsedMs.toFixed(2)} ms
+                </span>
+              </>
+            ) : null}
             .
           </NoticeBanner>
         )}
