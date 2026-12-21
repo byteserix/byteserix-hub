@@ -8,7 +8,6 @@ import {
   Lock,
   ShieldCheck,
 } from "lucide-react";
-import { ByteSerixMark } from "@/components/brand/ByteSerixMark";
 import { MonoBadge } from "@/components/ui/Primitives";
 import { TOOL_COUNT_LABEL, TOOLS } from "@/lib/tools/registry";
 
@@ -407,41 +406,6 @@ export default function HubPage() {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border bg-surface-subtle/40">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5 text-ink-secondary">
-            <ByteSerixMark size={18} className="text-ink" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
-              ByteSerix
-            </span>
-            <span className="text-border-strong">/</span>
-            <span className="font-mono text-[11px] text-ink-muted">
-              Precision local-first engineering tools
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-            <Link href="/tools" className="transition-colors hover:text-ink">
-              Tools
-            </Link>
-            <Link href="/roadmap" className="transition-colors hover:text-ink">
-              Roadmap
-            </Link>
-            <a
-              href="https://github.com/byteserix/byteserix-hub"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-ink"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
-            <span>MIT License</span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

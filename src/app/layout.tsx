@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import {
@@ -8,6 +8,14 @@ import {
 import { FavoritesProvider } from "@/components/providers/FavoritesProvider";
 import { Topbar } from "@/components/layout/Topbar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
+import { SuiteFooter } from "@/components/layout/SuiteFooter";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F4F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0F11" },
+  ],
+};
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -58,6 +66,11 @@ export default function RootLayout({
             <div className="flex min-h-screen flex-col">
               <Topbar />
               <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+              <SuiteFooter
+                appId="hub"
+                moduleLabel="DevToolbox v1.0"
+                repoUrl="https://github.com/byteserix/byteserix-hub"
+              />
             </div>
             <CommandPalette />
           </FavoritesProvider>
