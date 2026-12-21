@@ -12,6 +12,18 @@ import { TOOL_COUNT_LABEL, TOOLS } from "@/lib/tools/registry";
 
 const PROJECTS_CATALOG = [
   {
+    id: "snipstack",
+    name: "SnipStack",
+    code: "SNP",
+    status: "Live" as const,
+    tone: "ok" as const,
+    description:
+      "Local-first parameterized code snippet, CLI recipe, SQL query, and AI prompt vault with {{var=default}} live fill, Ctrl+K operator search, Obsidian Markdown I/O, and CLI.",
+    meta: "v1.0 · Snippet & Prompt Vault + CLI · by ByteSerix",
+    href: "https://snipstack-chi.vercel.app",
+    cta: "Open Live",
+  },
+  {
     id: "schemata",
     name: "Schemata",
     code: "SCH",
@@ -171,7 +183,7 @@ export default function HubPage() {
                   Projects
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-ink tabular-nums">
-                  06 Live
+                  07 Live
                 </dd>
               </div>
               <div className="bg-surface px-4 py-3">

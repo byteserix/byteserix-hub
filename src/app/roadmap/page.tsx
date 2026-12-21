@@ -109,6 +109,13 @@ const PHASES: RoadmapPhase[] = [
       "Independent apps, CLIs, and local-first tools built by a solo developer and published under the ByteSerix name.",
     items: [
       {
+        title: "SnipStack v1.0",
+        code: "SNP",
+        detail:
+          "Shipped live at snipstack-chi.vercel.app (github.com/byteserix/snipstack) — parameterized code, CLI, SQL & AI prompt vault with live fill, Obsidian Markdown sync, and CLI.",
+        status: "done",
+      },
+      {
         title: "Schemata v1.0",
         code: "SCH",
         detail:
@@ -148,6 +155,16 @@ const PHASES: RoadmapPhase[] = [
 ];
 
 const CHANGELOG_ENTRIES = [
+  {
+    date: "2026-12-21",
+    version: "v1.2.0",
+    tag: "Release" as const,
+    tone: "accent" as const,
+    title: "Added SnipStack v1.0 (7 Live Projects)",
+    notes: [
+      "Added SnipStack — local-first parameterized code, CLI, SQL & AI prompt vault — to the catalog, roadmap, and shared suite footer.",
+    ],
+  },
   {
     date: "2026-12-21",
     version: "v1.1.0",
