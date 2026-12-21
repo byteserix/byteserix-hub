@@ -51,15 +51,15 @@ const STUDIO_CATALOG = [
   },
   {
     id: "wsl-env-manager",
-    name: "WSL Env Manager",
+    name: "ByteSerix Env (serixenv)",
     code: "WEM",
-    status: "Planned" as const,
-    tone: "warn" as const,
+    status: "Live" as const,
+    tone: "ok" as const,
     description:
-      "Audit project runtimes, manage isolated `.env` profiles, and inspect distro health across WSL instances from one terminal UI.",
-    meta: "Phase 3 · Local CLI / TUI",
-    href: null,
-    cta: null,
+      "Zero-dependency Go CLI/TUI for auditing WSL2/Fedora runtimes, /proc listening ports, .env drift, and manifests—with a local snapshot diff inspector.",
+    meta: "v1.0 · Zero-Dep Go CLI/TUI + Web Inspector",
+    href: "https://byteserix-env.vercel.app",
+    cta: "Open Live",
   },
   {
     id: "git-native-api",

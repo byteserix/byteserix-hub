@@ -116,11 +116,11 @@ const PHASES: RoadmapPhase[] = [
         status: "done",
       },
       {
-        title: "WSL Env Manager",
+        title: "ByteSerix Env (serixenv) v1.0",
         code: "WEM",
         detail:
-          "Local terminal UI for inspecting Fedora/WSL2 distros, runtime versions, and scoped `.env` files.",
-        status: "horizon",
+          "Shipped live at byteserix-env.vercel.app (github.com/byteserix/byteserix-env) — zero-dep Go CLI/TUI for WSL2/Fedora runtimes, /proc ports, .env audit, and snapshot diffing.",
+        status: "done",
       },
       {
         title: "Git-Native API Client",
