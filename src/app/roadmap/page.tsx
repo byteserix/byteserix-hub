@@ -129,6 +129,13 @@ const PHASES: RoadmapPhase[] = [
           "Shipped live at byteserix-api.vercel.app (github.com/byteserix/byteserix-api) — zero-dep Go CLI for .http collections, assertions, HMAC webhooks, and mock server.",
         status: "done",
       },
+      {
+        title: "ByteSerix Focus (serixfocus) v1.0",
+        code: "FOC",
+        detail:
+          "Shipped live at byteserix-focus.vercel.app (github.com/byteserix/byteserix-focus) — keyboard-first chronometer, 28-day activity matrix, and EN/TR Obsidian Daily Note logger.",
+        status: "done",
+      },
     ],
   },
 ];

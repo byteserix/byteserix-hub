@@ -73,6 +73,18 @@ const STUDIO_CATALOG = [
     href: "https://byteserix-api.vercel.app",
     cta: "Open Live",
   },
+  {
+    id: "byteserix-focus",
+    name: "ByteSerix Focus (serixfocus)",
+    code: "FOC",
+    status: "Live" as const,
+    tone: "ok" as const,
+    description:
+      "Keyboard-first focus chronometer, 28-day activity matrix, micro-task queue, and EN/TR Obsidian Daily Note exporter with focuslog CLI.",
+    meta: "v1.0 · Local Chronometer + Obsidian Log",
+    href: "https://byteserix-focus.vercel.app",
+    cta: "Open Live",
+  },
 ];
 
 const PRINCIPLES = [
