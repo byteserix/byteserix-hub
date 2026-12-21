@@ -1,9 +1,10 @@
 import { ByteSerixMark } from "@/components/brand/ByteSerixMark";
 
-export type SuiteAppId = "hub" | "snipstack" | "schemata" | "roadmap" | "env" | "api" | "focus";
+export type SuiteAppId = "hub" | "slatework" | "snipstack" | "schemata" | "roadmap" | "env" | "api" | "focus";
 
 const SUITE_LINKS: { id: SuiteAppId; label: string; href: string }[] = [
   { id: "hub", label: "Hub", href: "https://byteserix-hub.vercel.app" },
+  { id: "slatework", label: "Slatework", href: "https://slatework-coral.vercel.app" },
   { id: "snipstack", label: "SnipStack", href: "https://snipstack-chi.vercel.app" },
   { id: "schemata", label: "Schemata", href: "https://schemata-olive.vercel.app" },
   { id: "roadmap", label: "Roadmap", href: "https://byteserix-roadmap.vercel.app" },

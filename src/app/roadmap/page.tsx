@@ -109,6 +109,13 @@ const PHASES: RoadmapPhase[] = [
       "Independent apps, CLIs, and local-first tools built by a solo developer and published under the ByteSerix name.",
     items: [
       {
+        title: "Slatework v1.0",
+        code: "SLW",
+        detail:
+          "Shipped live at slatework-coral.vercel.app (github.com/byteserix/slatework) — dual Sketch/Vector canvas, connected Markdown notes, Knowledge Graph, Mermaid, KaTeX, and live Yjs collab.",
+        status: "done",
+      },
+      {
         title: "SnipStack v1.0",
         code: "SNP",
         detail:
@@ -155,6 +162,16 @@ const PHASES: RoadmapPhase[] = [
 ];
 
 const CHANGELOG_ENTRIES = [
+  {
+    date: "2026-12-21",
+    version: "v1.3.0",
+    tag: "Release" as const,
+    tone: "accent" as const,
+    title: "Integrated Slatework v1.0 (8 Live Projects)",
+    notes: [
+      "Migrated Slatework repository to github.com/byteserix/slatework, deployed to Vercel under byte-serix, and added Slatework to the hub catalog, roadmap, and suite footer.",
+    ],
+  },
   {
     date: "2026-12-21",
     version: "v1.2.0",

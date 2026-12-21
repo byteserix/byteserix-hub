@@ -12,6 +12,18 @@ import { TOOL_COUNT_LABEL, TOOLS } from "@/lib/tools/registry";
 
 const PROJECTS_CATALOG = [
   {
+    id: "slatework",
+    name: "Slatework",
+    code: "SLW",
+    status: "Live" as const,
+    tone: "ok" as const,
+    description:
+      "Dual-engine Sketch & Vector visual notes and diagrams studio with connected Markdown notes, WikiLinks, KaTeX, Mermaid, Knowledge Graph, snapshots, and zero-backend Yjs collab.",
+    meta: "v1.0 · Visual Notes & Diagrams · by ByteSerix",
+    href: "https://slatework-coral.vercel.app",
+    cta: "Open Live",
+  },
+  {
     id: "snipstack",
     name: "SnipStack",
     code: "SNP",
@@ -183,7 +195,7 @@ export default function HubPage() {
                   Projects
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-ink tabular-nums">
-                  07 Live
+                  08 Live
                 </dd>
               </div>
               <div className="bg-surface px-4 py-3">
