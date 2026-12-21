@@ -123,11 +123,11 @@ const PHASES: RoadmapPhase[] = [
         status: "done",
       },
       {
-        title: "Git-Native API Client",
+        title: "ByteSerix API (serixapi) v1.0",
         code: "GAP",
         detail:
-          "Plain-text HTTP request specs versioned beside application code without cloud lock-in.",
-        status: "horizon",
+          "Shipped live at byteserix-api.vercel.app (github.com/byteserix/byteserix-api) — zero-dep Go CLI for .http collections, assertions, HMAC webhooks, and mock server.",
+        status: "done",
       },
     ],
   },

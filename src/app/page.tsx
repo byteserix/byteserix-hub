@@ -63,15 +63,15 @@ const STUDIO_CATALOG = [
   },
   {
     id: "git-native-api",
-    name: "Git-Native API Client",
+    name: "ByteSerix API (serixapi)",
     code: "GAP",
-    status: "Planned" as const,
-    tone: "info" as const,
+    status: "Live" as const,
+    tone: "ok" as const,
     description:
-      "Plain-text HTTP request collections stored beside source code in Git—no cloud workspace sync or mandatory accounts.",
-    meta: "Phase 3 · Desktop / Local-first",
-    href: null,
-    cta: null,
+      "Plain-text .http collections, declarative assertions, HMAC webhook catcher, and mock server in zero-dep Go—with a browser-local workbench.",
+    meta: "v1.0 · Zero-Dep Go CLI + Web Workbench",
+    href: "https://byteserix-api.vercel.app",
+    cta: "Open Live",
   },
 ];
 
