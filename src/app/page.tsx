@@ -1,136 +1,45 @@
 import Link from "next/link";
 import {
+  Activity,
   ArrowRight,
-  ArrowUpRight,
   Code2,
   GitBranch,
+  History,
   Keyboard,
   ShieldCheck,
 } from "lucide-react";
+import { ProjectsShowcase } from "@/components/hub/ProjectsShowcase";
 import { MonoBadge } from "@/components/ui/Primitives";
+import {
+  PROJECT_COUNT_LABEL,
+  getAggregatedChangelog,
+} from "@/lib/projects/registry";
 import { TOOL_COUNT_LABEL, TOOLS } from "@/lib/tools/registry";
-
-const PROJECTS_CATALOG = [
-  {
-    id: "slatework",
-    name: "Slatework",
-    code: "SLW",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Dual-engine Sketch & Vector visual notes and diagrams studio with connected Markdown notes, WikiLinks, KaTeX, Mermaid, Knowledge Graph, snapshots, and zero-backend Yjs collab.",
-    meta: "v1.0 · Visual Notes & Diagrams · by ByteSerix",
-    href: "https://slatework-coral.vercel.app",
-    cta: "Open Live",
-  },
-  {
-    id: "snipstack",
-    name: "SnipStack",
-    code: "SNP",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Local-first parameterized code snippet, CLI recipe, SQL query, and AI prompt vault with {{var=default}} live fill, Ctrl+K operator search, Obsidian Markdown I/O, and CLI.",
-    meta: "v1.0 · Snippet & Prompt Vault + CLI · by ByteSerix",
-    href: "https://snipstack-chi.vercel.app",
-    cta: "Open Live",
-  },
-  {
-    id: "schemata",
-    name: "Schemata",
-    code: "SCH",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Interactive CAD-style ER canvas, SQL DDL importer, 5-target code generator (PostgreSQL, SQLite, Drizzle, Prisma, Mermaid), linter with 1-click auto-fix, and migration diff studio.",
-    meta: "v1.0 · Visual DB Studio & CLI · by ByteSerix",
-    href: "https://schemata-olive.vercel.app",
-    cta: "Open Live",
-  },
-  {
-    id: "devtoolbox",
-    name: "DevToolbox v1",
-    code: "DTB",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Eight browser-local engineering utilities for formatting, inspecting tokens, testing regex, scheduling cron, encoding, generating IDs, diffing, and converting timestamps.",
-    meta: "v1.0 · Web / Client-side",
-    href: "/tools",
-    cta: "Launch",
-  },
-  {
-    id: "obsidian-roadmap",
-    name: "ByteSerix Roadmap (roadpress)",
-    code: "ORP",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Compile Obsidian Markdown roadmaps and changelogs into standalone HTML, roadpress/v1 JSON, RSS 2.0 XML, and Release Markdown via CLI or local studio.",
-    meta: "v1.0 · CLI + Browser Studio",
-    href: "https://byteserix-roadmap.vercel.app",
-    cta: "Open Live",
-  },
-  {
-    id: "wsl-env-manager",
-    name: "ByteSerix Env (serixenv)",
-    code: "WEM",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Zero-dependency Go CLI/TUI for auditing WSL2/Fedora runtimes, /proc listening ports, .env drift, and manifests—with a local snapshot diff inspector.",
-    meta: "v1.0 · Zero-Dep Go CLI/TUI + Web Inspector",
-    href: "https://byteserix-env.vercel.app",
-    cta: "Open Live",
-  },
-  {
-    id: "git-native-api",
-    name: "ByteSerix API (serixapi)",
-    code: "GAP",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Plain-text .http collections, declarative assertions, HMAC webhook catcher, and mock server in zero-dep Go—with a browser-local workbench.",
-    meta: "v1.0 · Zero-Dep Go CLI + Web Workbench",
-    href: "https://byteserix-api.vercel.app",
-    cta: "Open Live",
-  },
-  {
-    id: "byteserix-focus",
-    name: "ByteSerix Focus (serixfocus)",
-    code: "FOC",
-    status: "Live" as const,
-    tone: "ok" as const,
-    description:
-      "Keyboard-first focus chronometer, 28-day activity matrix, micro-task queue, and EN/TR Obsidian Daily Note exporter with focuslog CLI.",
-    meta: "v1.0 · Local Chronometer + Obsidian Log",
-    href: "https://byteserix-focus.vercel.app",
-    cta: "Open Live",
-  },
-];
 
 const PRINCIPLES = [
   {
     index: "P1",
     icon: ShieldCheck,
     title: "0 KB Leaves Your Browser",
-    body: "JWTs, secrets, production payloads, and diff snippets stay in local memory. Processing runs entirely through Web APIs and deterministic client modules.",
+    body: "JWTs, secrets, production payloads, and diff snippets stay in local memory. DevToolbox runs entirely through Web APIs and deterministic client modules.",
   },
   {
     index: "P2",
     icon: Keyboard,
     title: "Keyboard-First Density",
-    body: "Jump between tools with Ctrl K, inspect structured monospace tables with tabular numerals, and keep controls crisp and scannable without clutter.",
+    body: "Jump across all projects, tools, and pages with Ctrl K or /, inspect structured monospace tables with tabular numerals, and avoid visual clutter.",
   },
   {
     index: "P3",
     icon: Code2,
     title: "Open & Forkable",
-    body: "Published under the MIT license with clean TypeScript modules, zero proprietary telemetry, and pure engines verified by Vitest unit suites.",
+    body: "Published under the MIT license with clean TypeScript and zero-dep Go modules, verified by unit tests and scheduled link/deployment health checks.",
   },
 ];
 
 export default function HubPage() {
+  const recentReleases = getAggregatedChangelog().slice(0, 4);
+
   return (
     <div className="flex flex-1 flex-col">
       <main className="flex-1">
@@ -147,11 +56,13 @@ export default function HubPage() {
             }}
           />
 
-          <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+          <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              <MonoBadge tone="accent">v1.0 Live</MonoBadge>
+              <MonoBadge tone="accent">Hub v2.0 Live</MonoBadge>
               <span>·</span>
-              <span className="tabular-nums">DEVTOOLBOX {TOOL_COUNT_LABEL}/{TOOL_COUNT_LABEL}</span>
+              <span className="tabular-nums">
+                {PROJECT_COUNT_LABEL} Projects · {TOOL_COUNT_LABEL} DevTools
+              </span>
               <span>·</span>
               <span className="inline-flex items-center gap-1 text-ink-secondary">
                 <ShieldCheck className="h-3.5 w-3.5 text-ok" strokeWidth={2} />
@@ -160,7 +71,7 @@ export default function HubPage() {
             </div>
 
             <div className="max-w-3xl space-y-5">
-              <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[58px]">
+              <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[56px]">
                 Every app &amp; tool I build, shipped under ByteSerix.
               </h1>
               <p className="max-w-2xl text-base leading-7 text-ink-secondary sm:text-[17px]">
@@ -173,18 +84,24 @@ export default function HubPage() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/tools"
+                href="/projects"
                 className="inline-flex h-10 items-center gap-2 rounded-md border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                <span>Open DevToolbox</span>
+                <span>Explore Projects</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
               <Link
-                href="/roadmap"
+                href="/tools"
                 className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                <GitBranch className="h-4 w-4 text-ink-muted" strokeWidth={1.75} />
-                <span>View Roadmap</span>
+                <span>Open DevToolbox</span>
+              </Link>
+              <Link
+                href="/status"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                <Activity className="h-4 w-4 text-ok" strokeWidth={1.75} />
+                <span>ByteSerix Status</span>
               </Link>
             </div>
 
@@ -195,7 +112,7 @@ export default function HubPage() {
                   Projects
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-ink tabular-nums">
-                  08 Live
+                  {PROJECT_COUNT_LABEL} Live (v2.0)
                 </dd>
               </div>
               <div className="bg-surface px-4 py-3">
@@ -208,10 +125,10 @@ export default function HubPage() {
               </div>
               <div className="bg-surface px-4 py-3">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.07em] text-ink-muted">
-                  Shortcut
+                  Global Search
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-ink">
-                  Ctrl + K
+                  Ctrl + K / /
                 </dd>
               </div>
               <div className="bg-surface px-4 py-3">
@@ -225,6 +142,13 @@ export default function HubPage() {
             </dl>
           </div>
         </section>
+
+        {/* Featured & Categorized Projects Showcase */}
+        <div className="border-b border-border">
+          <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+            <ProjectsShowcase showFeatured />
+          </div>
+        </div>
 
         {/* Live 8-Tool Quick-Launch Matrix */}
         <section className="border-b border-border">
@@ -252,14 +176,12 @@ export default function HubPage() {
                 <Link
                   key={tool.id}
                   href={tool.path}
-                  className="group relative flex min-h-[172px] flex-col justify-between bg-surface p-5 transition-colors hover:bg-surface-subtle/60 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                  className="group relative flex min-h-[168px] flex-col justify-between bg-surface p-5 transition-colors hover:bg-surface-subtle/60 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                 >
-                  {/* Hover top accent bar */}
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-150 group-hover:scale-x-100"
                   />
-
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
@@ -274,7 +196,6 @@ export default function HubPage() {
                         </span>
                       </div>
                     </div>
-
                     <div className="space-y-1.5">
                       <h3 className="font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-ink">
                         {tool.shortName}
@@ -284,7 +205,6 @@ export default function HubPage() {
                       </p>
                     </div>
                   </div>
-
                   <div className="mt-5 flex items-center justify-between pt-2 font-mono text-[11px] uppercase tracking-[0.05em] text-ink-muted transition-colors group-hover:text-ink">
                     <span>Open tool</span>
                     <ArrowRight
@@ -298,78 +218,84 @@ export default function HubPage() {
           </div>
         </section>
 
-        {/* Projects Catalog */}
+        {/* Recent Releases & Ecosystem Health */}
         <section className="border-b border-border">
-          <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-            <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-              <div className="space-y-1">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
-                  Projects by ByteSerix
-                </p>
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[26px]">
-                  All Shipped Apps &amp; Tools
-                </h2>
+          <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-6 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
+            <div className="space-y-4 lg:col-span-8">
+              <div className="flex items-end justify-between gap-2">
+                <div className="space-y-1">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+                    <History className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>Changelog Feed</span>
+                  </p>
+                  <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink">
+                    Recent Releases
+                  </h2>
+                </div>
+                <Link
+                  href="/changelog"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-[0.05em] text-ink-secondary hover:text-accent"
+                >
+                  <span>Full changelog</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
-              <Link
-                href="/roadmap"
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.05em] text-ink-secondary transition-colors hover:text-accent"
-              >
-                <span>See release phases</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </Link>
+              <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
+                {recentReleases.map((entry) => (
+                  <Link
+                    key={`${entry.projectSlug}-${entry.version}`}
+                    href={`/projects/${entry.projectSlug}`}
+                    className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-surface-subtle/50 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                      <span className="font-mono text-xs text-ink-muted tabular-nums">
+                        {entry.date}
+                      </span>
+                      <MonoBadge tone="accent">v{entry.version}</MonoBadge>
+                      <span className="font-display text-sm font-semibold text-ink">
+                        {entry.projectName}
+                      </span>
+                    </div>
+                    <span className="truncate text-xs text-ink-secondary sm:max-w-md">
+                      {entry.summary}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-border bg-surface">
-              <div className="divide-y divide-border">
-                {PROJECTS_CATALOG.map((project) => (
-                  <div
-                    key={project.id}
-                    className="grid grid-cols-1 items-start gap-4 px-5 py-4 transition-colors hover:bg-surface-subtle/40 md:grid-cols-12 md:items-center"
-                  >
-                    <div className="flex items-center gap-3 md:col-span-4">
-                      <span className="inline-flex h-8 w-11 shrink-0 items-center justify-center rounded border border-border bg-bg font-mono text-[11px] font-medium tracking-[0.05em] text-ink-secondary">
-                        {project.code}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="truncate font-display text-[15px] font-semibold text-ink">
-                            {project.name}
-                          </span>
-                        </div>
-                        <p className="font-mono text-[11px] text-ink-muted">
-                          {project.meta}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="text-[13px] leading-5 text-ink-secondary md:col-span-5">
-                      {project.description}
-                    </p>
-
-                    <div className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
-                      <MonoBadge tone={project.tone}>{project.status}</MonoBadge>
-                      {project.href.startsWith("http") ? (
-                        <a
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
-                        >
-                          <span>{project.cta}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        </a>
-                      ) : (
-                        <Link
-                          href={project.href}
-                          className="inline-flex items-center gap-1 rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-border-strong hover:text-accent"
-                        >
-                          <span>{project.cta}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                ))}
+            <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-surface p-5 lg:col-span-4">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ok">
+                    <Activity className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>ByteSerix Status</span>
+                  </span>
+                  <MonoBadge tone="ok">Live Monitor</MonoBadge>
+                </div>
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+                  Real-time deployment health &amp; known issues
+                </h3>
+                <p className="text-[13px] leading-5 text-ink-secondary">
+                  Inspect live HTTP reachability, latency, last checked
+                  timestamps, and documented service notes for all 8 public apps.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
+                <Link
+                  href="/status"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-accent bg-accent px-3.5 text-xs font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                >
+                  <span>Open Status Dashboard</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/roadmap"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-border bg-bg px-3.5 text-xs font-medium text-ink transition-colors hover:border-border-strong hover:bg-surface-subtle"
+                >
+                  <GitBranch className="h-3.5 w-3.5 text-ink-muted" />
+                  <span>View Ecosystem Roadmap</span>
+                </Link>
               </div>
             </div>
           </div>
