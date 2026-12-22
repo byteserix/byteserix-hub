@@ -38,12 +38,56 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://byteserix-hub.vercel.app"),
   title: {
-    default: "ByteSerix — Precision Local-First Engineering Workbench",
+    default: "ByteSerix Hub — Local-First Developer Apps, Tools & Status",
     template: "%s · ByteSerix",
   },
   description:
-    "Open-source, browser-local developer workbench. Convert JSON/YAML/TOML, inspect JWTs, test regex, parse cron, encode data, generate IDs, diff text, and convert timestamps with 0 KB leaving your browser.",
+    "Solo-developer home for 8 open-source, local-first engineering apps and tools shipped under ByteSerix—visual studios, CLIs, browser utilities, changelog, roadmap, and live status.",
+  keywords: [
+    "ByteSerix",
+    "developer tools",
+    "local-first",
+    "open source",
+    "Schemata",
+    "Slatework",
+    "SnipStack",
+    "DevToolbox",
+    "status page",
+  ],
+  authors: [{ name: "ByteSerix", url: "https://github.com/byteserix" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "ByteSerix Hub",
+    title: "ByteSerix Hub — Local-First Developer Apps, Tools & Status",
+    description:
+      "Explore 8 open-source, local-first engineering apps and tools shipped under ByteSerix with live health status, architecture docs, roadmap, and changelog.",
+    url: "https://byteserix-hub.vercel.app",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ByteSerix Hub — Local-First Developer Apps, Tools & Status",
+    description:
+      "8 open-source, local-first apps and developer utilities with zero telemetry and live health monitoring.",
+  },
+};
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "ByteSerix Hub",
+  url: "https://byteserix-hub.vercel.app",
+  description:
+    "Open-source, local-first developer apps, CLI tools, and engineering utilities shipped under ByteSerix.",
+  author: {
+    "@type": "Person",
+    name: "ByteSerix",
+    url: "https://github.com/byteserix",
+  },
 };
 
 export default function RootLayout({
@@ -59,16 +103,32 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
       </head>
-      <body className="min-h-screen bg-bg font-sans text-ink antialiased">
+      <body className="min-h-screen bg-bg font-sans text-ink antialiased overflow-x-clip">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-accent focus:bg-surface focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-ink focus:shadow-md"
+        >
+          Skip to main content
+        </a>
         <ThemeProvider>
           <FavoritesProvider>
             <div className="flex min-h-screen flex-col">
               <Topbar />
-              <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="flex min-w-0 flex-1 flex-col outline-none"
+              >
+                {children}
+              </div>
               <SuiteFooter
                 appId="hub"
-                moduleLabel="DevToolbox v1.0"
+                moduleLabel="Hub & DevToolbox v2.0"
                 repoUrl="https://github.com/byteserix/byteserix-hub"
               />
             </div>

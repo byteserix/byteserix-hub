@@ -1,0 +1,20 @@
+name: Link & Deployment Health Check
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  check-links:
+    name: Verify Demo & GitHub URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run broken link & deployment checks
+        run: node scripts/check-links.mjs
