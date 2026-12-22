@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ByteSerixMark } from "@/components/brand/ByteSerixMark";
 
 export type SuiteAppId = "hub" | "slatework" | "snipstack" | "schemata" | "roadmap" | "env" | "api" | "focus";
@@ -64,6 +65,12 @@ export function SuiteFooter({ appId, moduleLabel, repoUrl }: SuiteFooterProps) {
           <span className="text-border-strong" aria-hidden="true">
             |
           </span>
+          <Link href="/changelog" className="transition-colors hover:text-ink">
+            Changelog
+          </Link>
+          <Link href="/status" className="transition-colors hover:text-ink">
+            Status
+          </Link>
           <a
             href={repoUrl}
             target="_blank"

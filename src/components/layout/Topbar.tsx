@@ -11,6 +11,11 @@ export const OPEN_PALETTE_EVENT = "byteserix:open-palette";
 const NAV_ITEMS = [
   { href: "/", label: "Hub", match: (path: string) => path === "/" },
   {
+    href: "/projects",
+    label: "Projects",
+    match: (path: string) => path === "/projects" || path.startsWith("/projects/"),
+  },
+  {
     href: "/tools",
     label: "Tools",
     match: (path: string) => path === "/tools" || path.startsWith("/tools/"),
@@ -18,7 +23,16 @@ const NAV_ITEMS = [
   {
     href: "/roadmap",
     label: "Roadmap",
-    match: (path: string) => path === "/roadmap" || path.startsWith("/roadmap/"),
+    match: (path: string) =>
+      path === "/roadmap" ||
+      path.startsWith("/roadmap/") ||
+      path === "/changelog" ||
+      path.startsWith("/changelog/"),
+  },
+  {
+    href: "/status",
+    label: "Status",
+    match: (path: string) => path === "/status" || path.startsWith("/status/"),
   },
 ];
 
@@ -44,9 +58,9 @@ export function Topbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-bg">
-      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand + Primary Nav */}
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-bg">
+      <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Left: Brand + Desktop Nav */}
         <div className="flex min-w-0 items-center gap-5 sm:gap-7">
           <Link
             href="/"
@@ -60,7 +74,7 @@ export function Topbar() {
 
           <nav
             aria-label="Primary"
-            className="flex h-14 items-center gap-1 sm:gap-2"
+            className="hidden h-14 items-center gap-1 md:flex lg:gap-2"
           >
             {NAV_ITEMS.map((item) => {
               const active = item.match(pathname);
@@ -69,7 +83,7 @@ export function Topbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex h-full items-center px-2 text-[13px] font-medium transition-colors sm:px-2.5 ${
+                  className={`relative flex h-full items-center px-2.5 text-[13px] font-medium transition-colors whitespace-nowrap ${
                     active
                       ? "text-ink"
                       : "text-ink-secondary hover:text-ink"
@@ -93,7 +107,7 @@ export function Topbar() {
           <button
             type="button"
             onClick={openPalette}
-            aria-label="Open command palette"
+            aria-label="Open global search (Ctrl K)"
             className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-xs text-ink-secondary transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
           >
             <Search className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.75} />
@@ -141,6 +155,30 @@ export function Topbar() {
           </a>
         </div>
       </div>
+
+      {/* Mobile Secondary Navigation Strip */}
+      <nav
+        aria-label="Primary mobile"
+        className="flex items-center gap-1 overflow-x-auto border-t border-border bg-surface-subtle/40 px-3 py-1.5 md:hidden"
+      >
+        {NAV_ITEMS.map((item) => {
+          const active = item.match(pathname);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                active
+                  ? "border-border-strong bg-surface text-ink"
+                  : "border-transparent text-ink-secondary hover:text-ink"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }

@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  Activity,
   ArrowUpRight,
+  Boxes,
   Compass,
   CornerDownLeft,
   Moon,
@@ -12,6 +14,7 @@ import {
   Sun,
   Wrench,
 } from "lucide-react";
+import { PROJECTS } from "@/lib/projects/registry";
 import { TOOLS } from "@/lib/tools/registry";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useFavorites } from "@/components/providers/FavoritesProvider";
@@ -19,7 +22,7 @@ import { OPEN_PALETTE_EVENT } from "@/components/layout/Topbar";
 
 interface PaletteItem {
   id: string;
-  group: "Tools" | "Pages" | "Actions";
+  group: "Projects" | "Tools" | "Pages" | "Actions";
   label: string;
   subtitle: string;
   badge?: string;
@@ -55,7 +58,7 @@ export function CommandPalette() {
     [close, router],
   );
 
-  // Global keyboard shortcut (Ctrl/Cmd + K) & custom event trigger
+  // Global keyboard shortcuts (Ctrl/Cmd + K, or `/` outside editable inputs)
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -68,6 +71,27 @@ export function CommandPalette() {
           }
           return true;
         });
+        return;
+      }
+
+      if (
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        event.key === "/"
+      ) {
+        const target = event.target;
+        const isEditable =
+          target instanceof HTMLElement &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
+            target.isContentEditable);
+        if (!isEditable && !open) {
+          event.preventDefault();
+          setOpen(true);
+          setActiveIndex(0);
+        }
       }
     };
 
@@ -82,7 +106,7 @@ export function CommandPalette() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener(OPEN_PALETTE_EVENT, onOpenEvent);
     };
-  }, []);
+  }, [open]);
 
   // Lock scroll & focus input when open
   useEffect(() => {
@@ -99,6 +123,29 @@ export function CommandPalette() {
   }, [open]);
 
   const items = useMemo<PaletteItem[]>(() => {
+    const projectItems: PaletteItem[] = PROJECTS.map((project) => ({
+      id: `project:${project.slug}`,
+      group: "Projects",
+      label: project.name,
+      subtitle: `${project.categoryLabel} · v${project.version} · ${project.tagline}`,
+      badge: project.code,
+      searchText: [
+        project.slug,
+        project.code,
+        project.name,
+        project.categoryLabel,
+        project.version,
+        `v${project.version}`,
+        project.tagline,
+        project.description,
+        project.runtime,
+        ...project.techStack,
+      ]
+        .join(" ")
+        .toLowerCase(),
+      onSelect: () => navigate(`/projects/${project.slug}`),
+    }));
+
     const toolItems: PaletteItem[] = TOOLS.map((tool) => {
       const pinned = hydrated && isFavorite(tool.id);
       return {
@@ -135,6 +182,15 @@ export function CommandPalette() {
         onSelect: () => navigate("/"),
       },
       {
+        id: "page:projects",
+        group: "Pages",
+        label: "Projects Directory",
+        subtitle: "Featured projects, categories, tech stacks, and version badges.",
+        badge: "PRJ",
+        searchText: "projects catalog directory featured categories apps",
+        onSelect: () => navigate("/projects"),
+      },
+      {
         id: "page:tools",
         group: "Pages",
         label: "All Tools Directory",
@@ -146,15 +202,42 @@ export function CommandPalette() {
       {
         id: "page:roadmap",
         group: "Pages",
-        label: "Roadmap & Changelog",
-        subtitle: "Public release phases, planned suite apps, and version log.",
-        badge: "LOG",
-        searchText: "roadmap changelog releases phases future studio",
+        label: "Roadmap",
+        subtitle: "Ecosystem release phases and upcoming milestones across all projects.",
+        badge: "MAP",
+        searchText: "roadmap releases phases future milestones",
         onSelect: () => navigate("/roadmap"),
+      },
+      {
+        id: "page:changelog",
+        group: "Pages",
+        label: "Changelog",
+        subtitle: "Chronological version release log across all 8 ByteSerix projects.",
+        badge: "LOG",
+        searchText: "changelog versions releases history updates",
+        onSelect: () => navigate("/changelog"),
+      },
+      {
+        id: "page:status",
+        group: "Pages",
+        label: "ByteSerix Status",
+        subtitle: "Live reachability checks, latency, last checked, and known issues.",
+        badge: "STS",
+        searchText: "status health uptime latency monitoring down operational issues",
+        onSelect: () => navigate("/status"),
       },
     ];
 
     const actionItems: PaletteItem[] = [
+      {
+        id: "action:status",
+        group: "Actions",
+        label: "Run Live Health Check",
+        subtitle: "Open ByteSerix Status and probe all 8 demo deployments.",
+        badge: "CHK",
+        searchText: "health check ping status probe deployments live",
+        onSelect: () => navigate("/status"),
+      },
       {
         id: "action:theme",
         group: "Actions",
@@ -188,7 +271,7 @@ export function CommandPalette() {
       },
     ];
 
-    return [...toolItems, ...pageItems, ...actionItems];
+    return [...projectItems, ...toolItems, ...pageItems, ...actionItems];
   }, [close, hydrated, isFavorite, navigate, theme, toggleTheme]);
 
   const filtered = useMemo(() => {
@@ -292,8 +375,14 @@ export function CommandPalette() {
               setQuery(event.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Jump to tool, page, or action..."
-            aria-label="Search tools, pages, and actions"
+            placeholder="Search projects, tools, tech stack, or pages... (Ctrl K / /)"
+            aria-label="Global search across projects, tools, pages, and actions"
+            aria-controls="command-palette-listbox"
+            aria-activedescendant={
+              filtered[clampedIndex]
+                ? `palette-opt-${clampedIndex}`
+                : undefined
+            }
             className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
           />
           <kbd className="shrink-0 rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-ink-muted">
@@ -303,6 +392,7 @@ export function CommandPalette() {
 
         {/* Results */}
         <div
+          id="command-palette-listbox"
           ref={listRef}
           className="max-h-[58vh] overflow-y-auto p-2"
           role="listbox"
@@ -327,6 +417,7 @@ export function CommandPalette() {
                     const active = flatIndex === clampedIndex;
                     return (
                       <button
+                        id={`palette-opt-${flatIndex}`}
                         key={item.id}
                         type="button"
                         role="option"
@@ -344,8 +435,12 @@ export function CommandPalette() {
                           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-border bg-bg font-mono text-[10px] font-medium text-ink-muted tabular-nums">
                             {item.index ? (
                               item.index
+                            ) : item.group === "Projects" ? (
+                              <Boxes className="h-3.5 w-3.5" strokeWidth={1.75} />
                             ) : item.group === "Pages" ? (
                               <Compass className="h-3.5 w-3.5" strokeWidth={1.75} />
+                            ) : item.id === "action:status" ? (
+                              <Activity className="h-3.5 w-3.5" strokeWidth={1.75} />
                             ) : item.id === "action:theme" ? (
                               theme === "dark" ? (
                                 <Sun className="h-3.5 w-3.5" strokeWidth={1.75} />
